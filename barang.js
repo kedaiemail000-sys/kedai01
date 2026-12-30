@@ -1,6 +1,6 @@
 function barang(){
  $('main').innerHTML=`<div class="between" style="align-items:center;margin-bottom:12px"><h2 style="margin:0">Daftar barang</h2><button class="pri" onclick="formBarang()"><i class="fa-solid fa-plus"></i> Tambah barang</button></div>`
- +tabel(['Foto','Nama','Kategori','Harga','Modal','Stok',''],db.Barang.map(b=>`<tr><td>${b.gambar?`<img class="mini" src="${esc(b.gambar)}" alt="">`:'-'}</td><td>${esc(b.nama)}</td><td>${esc(b.kategori)}</td><td>${rp(b.harga)}</td><td>${rp(b.modal)}</td><td>${b.stok}</td><td>${aksi('pen',`formBarang('${b.id}')`)} ${aksi('trash',`hapus('Barang','${b.id}')`)}</td></tr>`))
+ +tabel(['Foto','Nama','Kategori','Harga','Modal','Stok','Keterangan',''],db.Barang.map(b=>`<tr><td>${b.gambar?`<img class="mini" src="${esc(b.gambar)}" alt="">`:'-'}</td><td>${esc(b.nama)}</td><td>${esc(b.kategori)}</td><td>${rp(b.harga)}</td><td>${rp(b.modal)}</td><td>${b.stok}</td><td style="white-space:normal;min-width:160px">${esc(b.keterangan)}</td><td>${aksi('pen',`formBarang('${b.id}')`)} ${aksi('trash',`hapus('Barang','${b.id}')`)}</td></tr>`))
  +(db.Barang.length?'':'<p style="margin-top:12px">Belum ada barang.</p>');
 }
 let foto='';
@@ -11,6 +11,7 @@ function formBarang(id){
  <img id="pratinjau" alt="" ${foto?`src="${esc(foto)}"`:'hidden'}>
  <label>Foto barang<input type="file" accept="image/*" onchange="pilihFoto(this.files[0])"></label>
  ${field('nama','Nama',e.nama)}${field('kategori','Kategori',e.kategori)}${field('harga','Harga jual',e.harga,'number')}${field('modal','Harga modal',e.modal,'number')}${field('stok','Stok',e.stok,'number')}
+ <label>Keterangan<textarea name="keterangan" rows="3">${esc(e.keterangan)}</textarea></label>
  <div class="row"><button type="button" onclick="tutupModal()">Batal</button><button class="pri">Simpan</button></div></form></div>`);
 }
 // Foto diperkecil agar muat dalam satu sel Google Sheet (maks. 50.000 karakter)
