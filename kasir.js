@@ -8,7 +8,7 @@ function grid(){
  $('.grid').innerHTML=db.Barang.filter(b=>(kat=='Semua'||b.kategori==kat)&&String(b.nama).toLowerCase().includes(cari.toLowerCase())).map(b=>{
   const q=cart[b.id];
   const img=/^(https:\/\/|data:image\/)[^'"()\s]+$/.test(b.gambar)?`style="background-image:url('${esc(b.gambar)}')">`:'><i class="fa-solid fa-utensils"></i>';
-  return `<div class="card ${q?'in':''}"><div class="img" ${img}</div><div>${esc(b.nama)}</div><div class="between"><span class="price">${rp(b.harga)}</span><small>Stok ${b.stok}</small></div>
+  return `<div class="card ${q?'in':''}"><div class="img" ${img}</div><div>${esc(b.nama)}</div>${b.keterangan?`<small style="color:#6b756e;font-weight:500;overflow-wrap:anywhere">${esc(b.keterangan)}</small>`:''}<div class="between"><span class="price">${rp(b.harga)}</span><small>Stok ${b.stok}</small></div>
   ${q?tombol(b.id):`<button class="add" onclick="qty('${b.id}',1)">${b.stok>0?'Tambah':'Habis'}</button>`}</div>`}).join('')||'Belum ada produk. Tambahkan di menu Barang.';
 }
 const tombol=id=>`<div class="row qty"><button onclick="qty('${id}',-1)">−</button><span style="text-align:center">${cart[id]}</span><button class="pri" onclick="qty('${id}',1)">+</button></div>`;
