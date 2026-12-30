@@ -1,11 +1,8 @@
-function barang(){
- const e=edit;
- $('main').innerHTML=`<h2>${e.id?'Ubah barang':'Tambah barang'}</h2><form onsubmit="simpanBarang(event)">${field('nama','Nama',e.nama)}${field('kategori','Kategori',e.kategori)}${field('harga','Harga jual',e.harga,'number')}${field('modal','Harga modal',e.modal,'number')}${field('stok','Stok',e.stok,'number')}${field('gambar','Link gambar (https)',e.gambar)}<button class="pri">Simpan barang</button></form>`
- +tabel(['Nama','Kategori','Harga','Modal','Stok',''],db.Barang.map(b=>`<tr><td>${esc(b.nama)}</td><td>${esc(b.kategori)}</td><td>${rp(b.harga)}</td><td>${rp(b.modal)}</td><td>${b.stok}</td><td>${aksi('pen',`edit=db.Barang.find(x=>x.id=='${b.id}');barang()`)} ${aksi('trash',`hapus('Barang','${b.id}')`)}</td></tr>`));
+const menu=[['kasir','utensils','Kasir'],['barang','box','Barang'],['uang','wallet','Keuangan'],['riwayat','receipt','Riwayat'],['atur','gear','Pengaturan']];
+function go(v){view=v;edit={};render()}
+function render(){
+ $('nav').innerHTML=`<b><i class="fa-solid fa-store"></i> ${esc(toko().nama)}</b>`+menu.filter(m=>sesi.role=='admin'||!['barang','uang'].includes(m[0])).map(m=>`<button class="${view==m[0]?'on':''}" onclick="go('${m[0]}')"><i class="fa-solid fa-${m[1]}"></i> ${m[2]}</button>`).join('')+'<button style="margin-top:auto" onclick="keluar()"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>';
+ $('aside').style.display=view=='kasir'?'':'none';
+ ({kasir,barang,uang,riwayat,atur})[view]();
 }
-async function simpanBarang(ev){
- ev.preventDefault();const d=isi(ev.target);
- if(!d.nama||!d.harga)return toast('Nama dan harga wajib diisi');
- ['harga','modal','stok'].forEach(k=>d[k]=+d[k]);
- try{await upsert('Barang',{...d,id:edit.id||uid(),kategori:d.kategori||'Lainnya'});edit={};barang();toast('Barang tersimpan')}catch(e){toast('Gagal: '+e.message)}
-}
+sesi&&dev.url?mulai():layarLogin();
