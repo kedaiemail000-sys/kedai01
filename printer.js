@@ -3,7 +3,7 @@ function teks(t){
  const tengah=x=>(String(x).match(new RegExp('.{1,'+w+'}','g'))||[]).map(l=>' '.repeat((w-l.length)>>1)+l).join('\n');
  const baris=(a,b)=>a+' '.repeat(Math.max(1,w-a.length-b.length))+b;
  const n=x=>Math.round(x).toLocaleString('id-ID');
- return [tengah(s.nama),tengah(s.alamat),tengah(s.telp),g,t.waktu,`${t.tipe} / Meja ${t.meja}`,g,
+ return [tengah(s.nama),tengah(s.alamat),tengah(s.telp),g,t.waktu,t.tipe,g,
   ...JSON.parse(t.items).map(i=>i.nama+'\n'+baris(`  ${i.qty} x ${n(i.harga)}`,n(i.qty*i.harga))),g,
   baris('Subtotal',n(t.subtotal)),baris('Pajak',n(t.pajak)),baris('TOTAL',n(t.total)),baris(t.metode,n(t.bayar)),baris('Kembali',n(t.kembali)),g,tengah(s.footer)].filter(Boolean).join('\n');
 }
@@ -25,4 +25,3 @@ async function cetak(t){
   for(let i=0;i<x.length;i+=100){const p=x.slice(i,i+100);ble.properties.write?await ble.writeValueWithResponse(p):await ble.writeValueWithoutResponse(p)}
  }catch(e){toast('Cetak gagal: '+e.message)}
 }
-
