@@ -1,11 +1,12 @@
 function layarLogin(){
  $('#app').style.display='none';$('#login').style.display='grid';
- $('#login').innerHTML=`<form onsubmit="masuk(event)"><h2>Masuk ke kasir</h2>${field('user','Username','')}${field('pass','Password','','password')}${field('url','URL Apps Script',dev.url,'url')}<button class="pri">Masuk</button></form>`;
+ $('#login').innerHTML=`<form onsubmit="masuk(event)"><div class="logo"><i class="fa-solid fa-store"></i></div><h2>Masuk ke kasir</h2>${field('user','Username','')}${field('pass','Password','','password')}<button class="pri">Masuk</button></form>`;
 }
 async function masuk(ev){
  ev.preventDefault();const d=isi(ev.target);
- if(!d.url||!d.user||!d.pass)return toast('Lengkapi semua isian');
- dev.url=d.url.trim();taruh('pos_dev',dev);toast('Memeriksa...');
+ if(!dev.url)return toast('API_URL di config.js belum diisi');
+ if(!d.user||!d.pass)return toast('Isi username dan password');
+ toast('Memeriksa...');
  try{sesi=await api('login',{user:d.user,pass:d.pass});taruh('pos_sesi',sesi);mulai()}catch(e){toast(e.message)}
 }
 function mulai(){
