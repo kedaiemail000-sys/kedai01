@@ -12,13 +12,14 @@ let db=ambil('pos_db',{Barang:contoh,Transaksi:[],Kas:[],Pengaturan:[]});
 let dev=ambil('pos_dev',{url:'',key:'',mode:'browser',kertas:'58',auto:true});
 let view='kasir',cart={},kat='Semua',cari='',tipe='Dine in',meja='1',metode='Tunai',bayar='',orderId=uid(),edit={},bulan=now().slice(0,7),ble,sibuk=false;
 const toko=()=>db.Pengaturan[0]||{id:'toko',nama:'Kedai Saya',alamat:'',telp:'',pajak:0,footer:'Terima kasih'};
+let sesi=ambil('pos_sesi',null);
 const simpanDb=()=>taruh('pos_db',db);
 
 async function api(action,data={}){
  if(!dev.url)return;
- const r=await fetch(dev.url,{method:'POST',body:JSON.stringify({key:dev.key,action,...data})});
+ const r=await fetch(dev.url,{method:'POST',body:JSON.stringify({token:sesi&&sesi.token,action,...data})});
  const j=await r.json();
- if(!j.ok)throw Error(j.error);
+ if(!j.ok){if(j.error=='Sesi habis'&&sesi)keluar();throw Error(j.error)}
  return j.data;
 }
 async function upsert(n,row){
