@@ -8,7 +8,7 @@ function tutupModal(){const m=$('#modal');if(m)m.remove()}
 function formBarang(id){
  const e=db.Barang.find(x=>x.id==id)||{};edit=e;foto=e.gambar||'';tutupModal();
  document.body.insertAdjacentHTML('beforeend',`<div id="modal"><form onsubmit="simpanBarang(event)"><h2>${e.id?'Ubah barang':'Tambah barang'}</h2>
- <img id="pratinjau" alt="" src="${esc(foto)}" ${foto?'':'hidden'}>
+ <img id="pratinjau" alt="" ${foto?`src="${esc(foto)}"`:'hidden'}>
  <label>Foto barang<input type="file" accept="image/*" onchange="pilihFoto(this.files[0])"></label>
  ${field('nama','Nama',e.nama)}${field('kategori','Kategori',e.kategori)}${field('harga','Harga jual',e.harga,'number')}${field('modal','Harga modal',e.modal,'number')}${field('stok','Stok',e.stok,'number')}
  <div class="row"><button type="button" onclick="tutupModal()">Batal</button><button class="pri">Simpan</button></div></form></div>`);
