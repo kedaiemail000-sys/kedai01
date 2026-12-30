@@ -12,5 +12,5 @@ async function simpanKas(ev){
  try{await upsert('Kas',{...d,jumlah:+d.jumlah,id:uid()});uang();toast('Kas tercatat')}catch(e){toast('Gagal: '+e.message)}
 }
 function riwayat(){
- $('main').innerHTML='<h2>Riwayat transaksi</h2>'+tabel(['Waktu','Tipe','Meja','Metode','Total','Struk'],[...db.Transaksi].reverse().map(t=>`<tr><td>${esc(t.waktu)}</td><td>${esc(t.tipe)}</td><td>${esc(t.meja)}</td><td>${esc(t.metode)}</td><td>${rp(t.total)}</td><td>${aksi('print',`cetak(db.Transaksi.find(x=>x.id=='${t.id}'))`)}</td></tr>`));
+ $('main').innerHTML='<h2>Riwayat transaksi</h2>'+tabel(['Waktu','Tipe','Metode','Total','Struk'],[...db.Transaksi].reverse().map(t=>`<tr><td>${esc(t.waktu)}</td><td>${esc(t.tipe)}</td><td>${esc(t.metode)}</td><td>${rp(t.total)}</td><td>${aksi('print',`cetak(db.Transaksi.find(x=>x.id=='${t.id}'))`)}</td></tr>`));
 }
