@@ -25,7 +25,7 @@ function hitung(){
 const kembalian=()=>bayar?'Kembali '+rp(bayar-hitung().total):'';
 function keranjang(){
  const h=hitung();
- $('aside').innerHTML=`<div class="row"><b class="big">Meja</b><input value="${esc(meja)}" onchange="meja=this.value"></div>
+ $('aside').innerHTML=`
  <div class="row seg">${['Dine in','Take Away','Delivery'].map(t=>`<button class="${t==tipe?'sel':''}" onclick="tipe='${t}';keranjang()">${t}</button>`).join('')}</div>
  ${h.items.map(i=>`<div class="item"><div class="between"><span>${esc(i.nama)}</span><span class="price">${rp(i.qty*i.harga)}</span></div>${tombol(i.id)}</div>`).join('')||'<p>Pilih produk untuk mulai.</p>'}
  <div class="sum"><div><span>Subtotal</span><span>${rp(h.subtotal)}</span></div><div><span>Pajak ${toko().pajak}%</span><span>${rp(h.pajak)}</span></div><div class="big"><span>Total</span><span>${rp(h.total)}</span></div></div>
@@ -39,7 +39,7 @@ async function proses(){
  if(!h.items.length)return toast('Keranjang kosong');
  const uang=metode=='Tunai'?+bayar:h.total;
  if(uang<h.total)return toast('Uang diterima kurang');
- const t={id:orderId,waktu:now(),tipe,meja,...h,items:JSON.stringify(h.items),bayar:uang,kembali:uang-h.total,metode};
+ const t={id:orderId,waktu:now(),tipe,meja:'',...h,items:JSON.stringify(h.items),bayar:uang,kembali:uang-h.total,metode};
  sibuk=true;toast('Menyimpan...');
  try{
   await api('sale',{row:t});
