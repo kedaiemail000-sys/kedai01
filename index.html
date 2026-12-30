@@ -9,10 +9,19 @@
 <link href="style.css" rel="stylesheet">
 </head>
 <body>
+<script>
+addEventListener('error',function(e){
+ var f=e.target&&(e.target.src||e.target.href);
+ var p=document.createElement('p');p.style.cssText='position:relative;z-index:99;background:#fee;color:#900;padding:12px;margin:6px;font:14px sans-serif';
+ p.textContent=f?'File tidak ditemukan: '+f:'Error: '+e.message+' ('+String(e.filename).split('/').pop()+' baris '+e.lineno+')';
+ document.body.prepend(p);
+},true);
+</script>
 <div id="login"></div>
 <div id="app" style="display:none"><nav></nav><div class="konten"><main></main><aside></aside></div></div>
 <pre id="struk"></pre>
 <div id="toast"></div>
+<script src="config.js"></script>
 <script src="data.js"></script>
 <script src="kasir.js"></script>
 <script src="printer.js"></script>
