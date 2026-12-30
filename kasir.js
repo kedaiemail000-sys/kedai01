@@ -1,58 +1,51 @@
-:root{--g:#0a8f2c;--m:#d3eadc;--bg:#f4f5f5;--l:#e8eaea}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font:600 14px Urbanist,sans-serif;background:#e9eeec;color:#17211b;height:100vh;padding:14px}
-#app{display:flex;height:100%;background:#fff;border-radius:20px;overflow:hidden}
-nav{width:180px;padding:18px 12px;display:flex;flex-direction:column;gap:6px}
-nav b{font-size:17px;margin:0 8px 18px;overflow-wrap:anywhere}
-button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--l);border-radius:10px;padding:9px 12px;background:#fff}
-button{cursor:pointer}
-nav button{border:0;text-align:left;border-radius:20px}
-nav i{width:24px}
-.on,.pri{background:var(--g)!important;color:#fff!important}
-main{flex:1;background:var(--bg);padding:16px;overflow:auto;min-width:0}
-aside{width:310px;padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
-.row{display:flex;gap:8px;align-items:center}
-.row>*{flex:1;min-width:0}
-.cats{display:flex;gap:10px;overflow:auto;margin:12px 0}
-.cats button{min-width:105px;text-align:left;line-height:1.7}
-.cats .sel,.seg .sel{background:var(--m)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.card{background:#fff;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;border:1.5px solid #fff}
-.card.in{border-color:var(--g)}
-.img{height:105px;border-radius:10px;background:var(--m) center/cover;display:grid;place-items:center;font-size:32px;color:var(--g)}
-.price{color:var(--g);font-weight:800}
-.add{background:var(--m);border:0}
-.item{border:1px solid var(--l);border-radius:12px;padding:10px}
-.qty button{flex:0 0 32px;padding:4px}
-.sum{background:var(--bg);border-radius:12px;padding:12px;line-height:2}
-.sum div,.between{display:flex;justify-content:space-between;gap:8px}
-.big{font-size:19px;font-weight:800}
-h2{margin-bottom:12px}
-form,.box{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-label{display:grid;gap:4px}
-.tbl{overflow:auto;background:#fff;border-radius:14px}
-table{width:100%;border-collapse:collapse}
-td,th{padding:10px;border-bottom:1px solid var(--l);text-align:left;white-space:nowrap}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17211b;color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:9}
-#struk{display:none}
-.konten{flex:1;display:flex;min-width:0;min-height:0}
-nav{flex:0 0 180px;overflow:auto;border-right:1px solid var(--l)}
-nav button,nav b{flex-shrink:0}
-@media(max-width:850px){body{padding:0;height:100dvh}#app{border-radius:0}
-nav{flex-basis:68px;padding:10px 4px}nav b{font-size:0;text-align:center;margin:0 0 10px}nav b i{font-size:22px}
-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;font-size:10px;border-radius:12px}nav i{font-size:17px}
-.konten{flex-direction:column;overflow:auto}main{flex:none;overflow:visible;padding:10px}aside{width:100%;overflow:visible;padding:10px}
-.grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}}
-#login{display:none;height:100%;place-items:center}
-#login form{grid-template-columns:1fr;width:min(340px,92vw);padding:24px}
-@media print{@page{margin:0}body{padding:0;background:#fff;height:auto}#app,#toast{display:none!important}#struk{display:block;font:11px/1.35 monospace;color:#000;padding:2mm;white-space:pre}}
-#login{position:fixed;inset:0;place-items:center;overflow:auto;padding:16px}
-#login form{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px;margin:0;padding:28px;box-shadow:0 10px 30px #0002;text-align:center}
-#login label{text-align:left}
-.logo{align-self:center;width:56px;height:56px;border-radius:50%;background:var(--m);color:var(--g);display:grid;place-items:center;font-size:24px}
-#modal{position:fixed;inset:0;background:#0006;display:grid;place-items:center;padding:16px;z-index:5;overflow:auto}
-#modal form{display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px;margin:0}
-#modal input{width:100%}
-#pratinjau{max-height:130px;object-fit:contain}
-.mini{width:44px;height:44px;object-fit:cover;border-radius:8px}
-@media print{#modal{display:none}}
+function kasir(){
+ const c=['Semua',...new Set(db.Barang.map(b=>b.kategori))];
+ $('main').innerHTML=`<div class="row"><input placeholder="Cari produk..." value="${esc(cari)}" oninput="cari=this.value;grid()"></div>
+ <div class="cats">${c.map((k,i)=>`<button class="${k==kat?'sel':''}" data-k="${esc(k)}" onclick="kat=this.dataset.k;kasir()"><i class="fa-solid fa-${i?'bowl-food':'border-all'}"></i><br>${esc(k)}<br><small>${db.Barang.filter(b=>!i||b.kategori==k).length} item</small></button>`).join('')}</div><div class="grid"></div>`;
+ grid();keranjang();
+}
+function grid(){
+ $('.grid').innerHTML=db.Barang.filter(b=>(kat=='Semua'||b.kategori==kat)&&String(b.nama).toLowerCase().includes(cari.toLowerCase())).map(b=>{
+  const q=cart[b.id];
+  const img=/^(https:\/\/|data:image\/)[^'"()\s]+$/.test(b.gambar)?`style="background-image:url('${esc(b.gambar)}')">`:'><i class="fa-solid fa-utensils"></i>';
+  return `<div class="card ${q?'in':''}"><div class="img" ${img}</div><div>${esc(b.nama)}</div><div class="between"><span class="price">${rp(b.harga)}</span><small>Stok ${b.stok}</small></div>
+  ${q?tombol(b.id):`<button class="add" onclick="qty('${b.id}',1)">${b.stok>0?'Tambah':'Habis'}</button>`}</div>`}).join('')||'Belum ada produk. Tambahkan di menu Barang.';
+}
+const tombol=id=>`<div class="row qty"><button onclick="qty('${id}',-1)">−</button><span style="text-align:center">${cart[id]}</span><button class="pri" onclick="qty('${id}',1)">+</button></div>`;
+function qty(id,d){
+ const b=db.Barang.find(x=>x.id==id),q=(cart[id]||0)+d;
+ if(q>b.stok)return toast('Stok tidak cukup');
+ q>0?cart[id]=q:delete cart[id];grid();keranjang();
+}
+function hitung(){
+ const items=Object.entries(cart).map(([id,q])=>{const b=db.Barang.find(x=>x.id==id);return b&&{id,nama:b.nama,qty:q,harga:+b.harga,modal:+b.modal}}).filter(Boolean);
+ const subtotal=items.reduce((s,i)=>s+i.qty*i.harga,0),pajak=Math.round(subtotal*toko().pajak/100);
+ return{items,subtotal,pajak,total:subtotal+pajak,hpp:items.reduce((s,i)=>s+i.qty*i.modal,0)};
+}
+const kembalian=()=>bayar?'Kembali '+rp(bayar-hitung().total):'';
+function keranjang(){
+ const h=hitung();
+ $('aside').innerHTML=`<div class="row"><b class="big">Meja</b><input value="${esc(meja)}" onchange="meja=this.value"></div>
+ <div class="row seg">${['Dine in','Take Away','Delivery'].map(t=>`<button class="${t==tipe?'sel':''}" onclick="tipe='${t}';keranjang()">${t}</button>`).join('')}</div>
+ ${h.items.map(i=>`<div class="item"><div class="between"><span>${esc(i.nama)}</span><span class="price">${rp(i.qty*i.harga)}</span></div>${tombol(i.id)}</div>`).join('')||'<p>Pilih produk untuk mulai.</p>'}
+ <div class="sum"><div><span>Subtotal</span><span>${rp(h.subtotal)}</span></div><div><span>Pajak ${toko().pajak}%</span><span>${rp(h.pajak)}</span></div><div class="big"><span>Total</span><span>${rp(h.total)}</span></div></div>
+ <div class="row seg">${['Tunai','Kartu','QRIS'].map(m=>`<button class="${m==metode?'sel':''}" onclick="metode='${m}';keranjang()">${m}</button>`).join('')}</div>
+ ${metode=='Tunai'?`<input type="number" placeholder="Uang diterima" value="${bayar}" oninput="bayar=this.value;$('#kem').textContent=kembalian()"><div id="kem">${kembalian()}</div>`:''}
+ <button class="pri" onclick="proses()">Proses pesanan</button>`;
+}
+async function proses(){
+ const h=hitung();
+ if(sibuk)return;
+ if(!h.items.length)return toast('Keranjang kosong');
+ const uang=metode=='Tunai'?+bayar:h.total;
+ if(uang<h.total)return toast('Uang diterima kurang');
+ const t={id:orderId,waktu:now(),tipe,meja,...h,items:JSON.stringify(h.items),bayar:uang,kembali:uang-h.total,metode};
+ sibuk=true;toast('Menyimpan...');
+ try{
+  await api('sale',{row:t});
+  h.items.forEach(i=>db.Barang.find(b=>b.id==i.id).stok-=i.qty);
+  db.Transaksi.push(t);simpanDb();cart={};bayar='';orderId=uid();kasir();toast('Transaksi tersimpan');
+  if(dev.auto)cetak(t);
+ }catch(e){toast('Gagal menyimpan: '+e.message)}
+ sibuk=false;
+}
